@@ -1224,6 +1224,7 @@ a:hover {
     white-space: nowrap;
     font-family: var(--font-mono);
     font-size: 0.8rem;
+    font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--meta);
 }
@@ -1297,6 +1298,12 @@ a:hover {
 }
 .hack-figure a:hover { border-color: var(--accent); }
 .hack-figure img { width: 100%; height: auto; }
+/* two photos, one above the other, in boxes of the same size. The boxes take the taller photo's
+   shape, so both show the case at the same width; contain, so neither is cropped */
+.hack-figure--stack { display: grid; gap: 12px; justify-items: center; }
+/* narrower than the column, so 2 photos are about as tall as 1 figure elsewhere */
+.hack-figure--stack a { width: 168px; max-width: 100%; aspect-ratio: 11 / 10; padding: 6px; }
+.hack-figure--stack img { height: 100%; object-fit: contain; }
 
 .hack-foot {
     display: flex;
@@ -1363,6 +1370,18 @@ a:hover {
     .hack-title { font-size: 1.2rem; }
     .hack-detail,
     .hack-figure { clear: both; margin-top: 18px; }
+}
+
+/* above phone width every card is as tall as the tallest one, with its result line at the bottom.
+   Phones keep each card's own height, since one column would leave large gaps. */
+@media (min-width: 761px) {
+    .hack-list { grid-auto-rows: 1fr; }
+    .hack-card { display: flex; flex-direction: column; }
+    .hack-body { margin-bottom: 24px; }
+    .hack-foot { margin-top: auto; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+    .hack-figure--stack a { width: 150px; }
 }
 
 .hack-card--mark-logo .hack-logo img { background: #ffffff; object-fit: contain; padding: 6px; box-sizing: border-box; }
