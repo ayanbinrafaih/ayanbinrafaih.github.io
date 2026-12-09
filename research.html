@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f4f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d1b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2a2724">
 <title>Research — Ayan Bin Rafaih</title>
 <meta name="description" content="Research experience, publications, and conference presentations by Ayan Bin Rafaih.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=37">
-<script src="js/theme.js?v=1"></script>
+<link rel="stylesheet" href="css/style.css?v=58">
 </head>
 <body>
 
@@ -40,14 +38,10 @@
 
   <div class="section-inner page-header">
     <h1>Research</h1>
-    <p>Updated November 2026</p>
   </div>
 
   <section id="experience">
     <div class="section-inner">
-      <div class="section-head">
-        <h2>Experience</h2>
-      </div>
 
       <div class="timeline">
 
@@ -66,9 +60,12 @@
             Training rewards + AI Safety
           </p>
 
-          <ul class="timeline-desc" style="margin-bottom: 32px;">
-            <li>Running Experiments Part 2 :))</li>
-          </ul>
+          <details class="timeline-details">
+            <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+            <ul class="timeline-desc">
+              <li>Running Experiments Part 2 :))</li>
+            </ul>
+          </details>
         </div>
 
         <div class="timeline-item">
@@ -86,9 +83,12 @@
             Adaptive steering methods for agents in game-theoretic scenarios
           </p>
 
-          <ul class="timeline-desc" style="margin-bottom: 32px;">
-            <li>Running Experiments :))</li>
-          </ul>
+          <details class="timeline-details">
+            <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+            <ul class="timeline-desc">
+              <li>Running Experiments :))</li>
+            </ul>
+          </details>
         </div>
 
         <div class="timeline-item">
@@ -106,17 +106,20 @@
             Agentic loops for bespoke domain-specific serving systems
           </p>
 
-          <ul class="timeline-desc" style="margin-bottom: 32px;">
-            <li>Leading VibeSys terminal user-interface project for multiple serving-system domains;
-              Integrated the event-streaming backend to design a hypothesis log to render 1,500+ hypotheses (for long runs) and 8,000 agent-trace rounds (including tool calls) across multiple agentic runs</li>
-            <li>Architected 13 correctness checks and a benchmark harness for DeathStarBench's
-              social-network microservice covering read-write consistency, atomicity and concurrent requests to the application, including designing 5 test-isolated nginx/lua endpoints
-            to detect sync consistency issues in Redis home timeline fan-out via RabbitMQ</li>
-            <li>Engineered an open-loop benchmark with a token-bucket dispatcher and
-              worker-pool architecture sustaining up to 1,000 requests/sec, computing
-              p50/p90/p99/p99.9 latency percentiles end-to-end and per-service via Jaeger
-              distributed trace ingestion</li>
-          </ul>
+          <details class="timeline-details">
+            <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+            <ul class="timeline-desc">
+              <li>Leading VibeSys terminal user-interface project for multiple serving-system domains;
+                Integrated the event-streaming backend to design a hypothesis log to render 1,500+ hypotheses (for long runs) and 8,000 agent-trace rounds (including tool calls) across multiple agentic runs</li>
+              <li>Architected 13 correctness checks and a benchmark harness for DeathStarBench's
+                social-network microservice covering read-write consistency, atomicity and concurrent requests to the application, including designing 5 test-isolated nginx/lua endpoints
+              to detect sync consistency issues in Redis home timeline fan-out via RabbitMQ</li>
+              <li>Engineered an open-loop benchmark with a token-bucket dispatcher and
+                worker-pool architecture sustaining up to 1,000 requests/sec, computing
+                p50/p90/p99/p99.9 latency percentiles end-to-end and per-service via Jaeger
+                distributed trace ingestion</li>
+            </ul>
+          </details>
         </div>
 
         <div class="timeline-item">
@@ -127,21 +130,24 @@
           <h3>Computational Astrophysics Research Intern</h3>
 
           <p class="timeline-org">
-            Harvard-Smithsonian Center for Astrophysics &amp; Université Côte d'Azur, supervised by Dr. Zachary Murray
+            Harvard-Smithsonian Center for Astrophysics &amp; Université Côte d'Azur
           </p>
 
           <p class="timeline-summary">
             Lightweight machine learning frameworks for false positive exoplanet detection using hyperparameter optimisation.
           </p>
 
-          <ul class="timeline-desc" style="margin-bottom: 32px;">
-            <li>Achieved 92.2% accuracy on exoplanet transit false-positive classification by using supervised ML including
-              Random Forest, CNNs and SVMs, with exhaustive hyperparameter optimization via recursive grid search</li>
-            <li>Reduced input feature dimensionality by up to 245× using PCA and numerical parameters, maintaining accuracy
-              while enabling inference on CPU-only infrastructure with no GPU dependency, removing light-curve processing</li>
-            <li>First-author publication in the Open Journal of Astrophysics; Accepted for Oral Poster Presentation at the 247th
-              Meeting of the American Astronomical Society (AAS) 2026</li>
-          </ul>
+          <details class="timeline-details">
+            <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+            <ul class="timeline-desc">
+              <li>Achieved 92.2% accuracy on exoplanet transit false-positive classification by using supervised ML including
+                Random Forest, CNNs and SVMs, with exhaustive hyperparameter optimization via recursive grid search</li>
+              <li>Reduced input feature dimensionality by up to 245× using PCA and numerical parameters, maintaining accuracy
+                while enabling inference on CPU-only infrastructure with no GPU dependency, removing light-curve processing</li>
+              <li>First-author publication in the Open Journal of Astrophysics; Accepted for Oral Poster Presentation at the 247th
+                Meeting of the American Astronomical Society (AAS) 2026</li>
+            </ul>
+          </details>
         </div>
 
         <div class="timeline-item">
@@ -152,20 +158,23 @@
           <h3>Robotics Research Intern</h3>
 
           <p class="timeline-org">
-            University College London, supervised by Prof. Evangelos Mazomenos
+            University College London
           </p>
 
           <p class="timeline-summary">
             Bayesian-Optimisation-Based Random Forest Model for Automated Surgical Skill Classification, including kinematics like angular acceleration and tortuosity.
           </p>
 
-          <ul class="timeline-desc" style="margin-bottom: 32px;">
-            <li> Built a Random Forest framework to distinguish 3 surgical expertise levels (based on GRS Score annotations) from DaVinci robotic kinematic data
-              using acceleration-based features such as angular acceleration, angular velocity and tortuosity</li>
-            <li>Optimized model generalization on a small, class-imbalanced clinical dataset (JIGSAWS) by applying Bayesian optimization
-              with 5-fold cross-validation and evaluating performance using precision-recall curves on 3 procedures: suturing, knot-tying and needle-passing</li>
-            <li>Oral Podium Presentation at the Society of Robotic Surgery (SRS) 2025</li>
-          </ul>
+          <details class="timeline-details">
+            <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+            <ul class="timeline-desc">
+              <li> Built a Random Forest framework to distinguish 3 surgical expertise levels (based on GRS Score annotations) from DaVinci robotic kinematic data
+                using acceleration-based features such as angular acceleration, angular velocity and tortuosity</li>
+              <li>Optimized model generalization on a small, class-imbalanced clinical dataset (JIGSAWS) by applying Bayesian optimization
+                with 5-fold cross-validation and evaluating performance using precision-recall curves on 3 procedures: suturing, knot-tying and needle-passing</li>
+              <li>Oral Podium Presentation at the Society of Robotic Surgery (SRS) 2025</li>
+            </ul>
+          </details>
         </div>
 
         <div class="timeline-item">
@@ -176,21 +185,24 @@
           <h3>Computational Physics Research Intern</h3>
 
           <p class="timeline-org">
-            Infrared Processing and Analysis Centre (IPAC), supervised by Nicholas Susemiehl
+            Infrared Processing and Analysis Centre (IPAC)
           </p>
 
           <p class="timeline-summary">
             Transfer learning on flux spectra for forward retrieval of atmospheric parameters, using posterior probability distributions.
           </p>
 
-          <ul class="timeline-desc" style="margin-bottom: 32px;">
-            <li>Designed a transfer learning pipeline for atmospheric parameter prediction across 3,000,000+ exoplanet spectra,
-              pre-processing SNR distributions and applying noise-filtering masks to improve input data quality</li>
-            <li>Fine-tuned pre-trained GAN models (ExoGAN) for non-Bayesian forward retrieval, improving scalability and
-              retrieval efficiency over traditional Bayesian inference methods</li>
-            <li>Evaluated neural networks across 10 planetary parameters using posterior probability distributions and density
-              plots to verify accuracy and retrieval efficiency</li>
-          </ul>
+          <details class="timeline-details">
+            <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+            <ul class="timeline-desc">
+              <li>Designed a transfer learning pipeline for atmospheric parameter prediction across 3,000,000+ exoplanet spectra,
+                pre-processing SNR distributions and applying noise-filtering masks to improve input data quality</li>
+              <li>Fine-tuned pre-trained GAN models (ExoGAN) for non-Bayesian forward retrieval, improving scalability and
+                retrieval efficiency over traditional Bayesian inference methods</li>
+              <li>Evaluated neural networks across 10 planetary parameters using posterior probability distributions and density
+                plots to verify accuracy and retrieval efficiency</li>
+            </ul>
+          </details>
         </div>
 
       </div>
@@ -201,7 +213,7 @@
 
 <footer class="site-footer">
   <div class="footer-wrap">
-    <p>© 2026 Ayan Bin Rafaih. Last updated November 2026.</p>
+    <p>© 2026 Ayan Bin Rafaih.</p>
     <div class="link-list link-list--inline">
       <a class="link-item link-item--email" id="email-copy" href="mailto:ayanbrafaih@gmail.com" data-email="ayanbrafaih@gmail.com" aria-label="Email ayanbrafaih@gmail.com">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg>

@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f4f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d1b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2a2724">
 <title>Projects — Ayan Bin Rafaih</title>
 <meta name="description" content="Software and systems projects by Ayan Bin Rafaih — distributed systems, low-latency engineering, and applied ML.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=37">
-<script src="js/theme.js?v=1"></script>
+<link rel="stylesheet" href="css/style.css?v=58">
 </head>
 <body>
 
@@ -40,7 +38,6 @@
 
     <div class="section-inner page-header">
       <h1>Projects</h1>
-      <p>Updated November 2026</p>
     </div>
 
 <section>
@@ -115,7 +112,7 @@
 
     <div class="project-grid">
 
-      <article class="project-card project-card--footnoted"
+      <article class="project-card"
          data-topics="PerformanceEngineering MLSystems Python Numba PyTorch NumPy GitHubActions PythonChess Bash">
       <div class="project-body">
         <div class="project-main">
@@ -139,17 +136,20 @@
       </p>
 
 
-        <div class="project-desc">
-          <p>A chess engine gets a few seconds per move, so its evaluation has to be accurate enough to steer the search and cheap enough to run hundreds of thousands 
-            of times a second. This engine, built solo for the AI Chessathon, does that with an NNUE (efficiently updatable neural network) trained from scratch and 
-            evaluated inside a numba-compiled search. The network uses HalfKP features: for each side, one binary input for every combination of its own king square, 
-            the square of a non-king piece, and that piece's kind and owner, giving 40,960 inputs of which at most 30 are ever active. A 544-unit first layer turns them 
-            into an accumulator per side, which is updated incrementally by adding and subtracting the rows of the pieces that moved and is rebuilt only when a king moves. 
-            The two accumulators are ordered by side to move, passed through a clipped ReLU and reduced to a single centipawn score, with a learned piece-square term added 
-            on a skip path. Weights are quantised to int16, so inference is pure integer arithmetic. Training used 260 million Lichess positions labelled with deep 
-            Stockfish analysis, randomly mirrored, with a factorised first layer so rare king placements borrow statistics from common ones, and a loss defined on win 
-            probability, so a 50-centipawn error matters near equality and barely at +900.</p>
-        </div>
+        <details class="timeline-details">
+          <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+          <div class="project-desc">
+            <p>A chess engine gets a few seconds per move, so its evaluation has to be accurate enough to steer the search and cheap enough to run hundreds of thousands 
+              of times a second. This engine, built solo for the AI Chessathon, does that with an NNUE (efficiently updatable neural network) trained from scratch and 
+              evaluated inside a numba-compiled search. The network uses HalfKP features: for each side, one binary input for every combination of its own king square, 
+              the square of a non-king piece, and that piece's kind and owner, giving 40,960 inputs of which at most 30 are ever active. A 544-unit first layer turns them 
+              into an accumulator per side, which is updated incrementally by adding and subtracting the rows of the pieces that moved and is rebuilt only when a king moves. 
+              The two accumulators are ordered by side to move, passed through a clipped ReLU and reduced to a single centipawn score, with a learned piece-square term added 
+              on a skip path. Weights are quantised to int16, so inference is pure integer arithmetic. Training used 260 million Lichess positions labelled with deep 
+              Stockfish analysis, randomly mirrored, with a factorised first layer so rare king placements borrow statistics from common ones, and a loss defined on win 
+              probability, so a 50-centipawn error matters near equality and barely at +900.</p>
+          </div>
+        </details>
 
       <div class="pill-row">
 
@@ -171,7 +171,6 @@
         </figure>
       </div>
       
-      <span class="project-footnote">Placed 41st/465 (Elo 2344) and 31st/334 in the Swiss round qualifier at AI Chessathon, sponsored <span class="footnote-brand">by <img class="footnote-logo" src="assets/img/optiver-logo.svg" width="109" height="24" alt="Optiver"></span></span>
       </article>
 
       <article class="project-card"
@@ -201,9 +200,12 @@
       </p>
 
 
-        <div class="project-desc">
-          <p>Multi-agent systems need to coordinate heterogeneous agents while preserving task dependencies and state across distributed execution. AgentFlock implements this as a distributed agent platform in which an API gateway accepts complex tasks, an LLM-based orchestrator decomposes them into subtasks, and specialized research, writing, review, and planning agents execute them as dependencies become available. The services communicate asynchronously through Apache Kafka, with PostgreSQL storing tasks, subtasks, events, and agent results, while Redis provides shared caching and rate limiting. A DAG scheduler tracks completed dependencies and dispatches newly unblocked work, allowing independent subtasks to execute concurrently while dependent stages wait for their required results. The system is packaged as six containerized services with Kubernetes deployment support and includes a React dashboard, Kafka monitoring, Prometheus metrics, and Grafana dashboards for inspecting workflow state and execution history.</p>
-        </div>
+        <details class="timeline-details">
+          <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+          <div class="project-desc">
+            <p>Multi-agent systems need to coordinate heterogeneous agents while preserving task dependencies and state across distributed execution. AgentFlock implements this as a distributed agent platform in which an API gateway accepts complex tasks, an LLM-based orchestrator decomposes them into subtasks, and specialized research, writing, review, and planning agents execute them as dependencies become available. The services communicate asynchronously through Apache Kafka, with PostgreSQL storing tasks, subtasks, events, and agent results, while Redis provides shared caching and rate limiting. A DAG scheduler tracks completed dependencies and dispatches newly unblocked work, allowing independent subtasks to execute concurrently while dependent stages wait for their required results. The system is packaged as six containerized services with Kubernetes deployment support and includes a React dashboard, Kafka monitoring, Prometheus metrics, and Grafana dashboards for inspecting workflow state and execution history.</p>
+          </div>
+        </details>
 
       <div class="pill-row">
 
@@ -249,16 +251,19 @@
       </p>
 
 
-        <div class="project-desc">
-          <p>Low-latency trading systems require an order book that can maintain market semantics while keeping the matching path predictable and 
-            minimizing synchronization overhead. This project implements a C++20 limit order book and matching engine with price-time priority, 
-            multi-level matching, full and partial fills, remainder handling, and iterator-based order lookup for fast cancellation. Price levels 
-            are maintained with ordered maps, orders at each level use FIFO lists, and an order-ID index maps directly to stored iterators. 
-            The matching engine includes a lock-free single-producer single-consumer queue and a single-threaded execution path, with cache-line-aligned 
-            order storage and a CMake build configured for native optimization. Latency is measured using RDTSC with LFENCE serialization and calibration 
-            against CLOCK_MONOTONIC_RAW, while we use GoogleTest for unit tests, Google Benchmark for micro-benchmarks, and statistical distribution analysis (Python) to characterise the 
-            effects of the implementation choices and trade-offs made.</p>
-        </div>
+        <details class="timeline-details">
+          <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+          <div class="project-desc">
+            <p>Low-latency trading systems require an order book that can maintain market semantics while keeping the matching path predictable and 
+              minimizing synchronization overhead. This project implements a C++20 limit order book and matching engine with price-time priority, 
+              multi-level matching, full and partial fills, remainder handling, and iterator-based order lookup for fast cancellation. Price levels 
+              are maintained with ordered maps, orders at each level use FIFO lists, and an order-ID index maps directly to stored iterators. 
+              The matching engine includes a lock-free single-producer single-consumer queue and a single-threaded execution path, with cache-line-aligned 
+              order storage and a CMake build configured for native optimization. Latency is measured using RDTSC with LFENCE serialization and calibration 
+              against CLOCK_MONOTONIC_RAW, while we use GoogleTest for unit tests, Google Benchmark for micro-benchmarks, and statistical distribution analysis (Python) to characterise the 
+              effects of the implementation choices and trade-offs made.</p>
+          </div>
+        </details>
 
       <div class="pill-row">
 
@@ -282,12 +287,12 @@
       </div>
       </article>
 
-      <article class="project-card project-card--footnoted"
+      <article class="project-card"
          data-topics="DistributedSystems SystemsProgramming PerformanceEngineering Concurrency CloudInfrastructure CPP Docker libcurl ThriftRPC Jaeger RabbitMQ AgenticAI LLMSystems Redis Nginx Lua DeathStarBench">
       <div class="project-body">
         <div class="project-main">
         <div class="project-head">
-          <h3>VibeSys*</h3>
+          <h3>VibeSys</h3>
           <span class="project-status">2026</span>
         </div>
 
@@ -309,16 +314,19 @@
       </p>
 
 
-        <div class="project-desc">
-          <p>General-purpose systems are designed to serve a broad range of workloads, but the best implementation can depend heavily on the application requirements, 
-            workload, model, and hardware. VibeSys explores whether AI agents can instead generate and optimize bespoke systems for a specific target, using an iterative 
-            search process in which agents propose implementation changes, test them against target-specific correctness requirements, profile performance, and retain 
-            validated results in Git-backed experiment history. VibeServe is the first substantial systems project built around this approach, applying the framework to 
-            LLM serving across different workloads and hardware targets. Work on the project includes the interactive terminal interface used to inspect 
-            long agentic runs, with hypothesis logs, per-round agent traces, experiment chat, graph views of hypotheses and actions, and performance dashboards. 
-            The evaluation infrastructure was also extended with correctness and performance harnesses for DeathStarBench social-network microservice, 
-            including distributed consistency checks, open-loop load generation and end-to-end latency decomposition using Jaeger tracing (parent servers and intermediate hop-servers).</p>
-        </div>
+        <details class="timeline-details">
+          <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+          <div class="project-desc">
+            <p>General-purpose systems are designed to serve a broad range of workloads, but the best implementation can depend heavily on the application requirements, 
+              workload, model, and hardware. VibeSys explores whether AI agents can instead generate and optimize bespoke systems for a specific target, using an iterative 
+              search process in which agents propose implementation changes, test them against target-specific correctness requirements, profile performance, and retain 
+              validated results in Git-backed experiment history. VibeServe is the first substantial systems project built around this approach, applying the framework to 
+              LLM serving across different workloads and hardware targets. Work on the project includes the interactive terminal interface used to inspect 
+              long agentic runs, with hypothesis logs, per-round agent traces, experiment chat, graph views of hypotheses and actions, and performance dashboards. 
+              The evaluation infrastructure was also extended with correctness and performance harnesses for DeathStarBench social-network microservice, 
+              including distributed consistency checks, open-loop load generation and end-to-end latency decomposition using Jaeger tracing (parent servers and intermediate hop-servers).</p>
+          </div>
+        </details>
 
       <div class="pill-row">
 
@@ -344,7 +352,6 @@
           </figcaption>
         </figure>
       </div>
-      <span class="project-footnote">* Contributor</span>
       </article>
 
       <article class="project-card project-card--footnoted"
@@ -368,14 +375,17 @@
       </p>
 
 
-        <div class="project-desc">
-          <p>Language-learning software often relies on generic vocabulary and review workflows that do not capture the linguistic structure or pronunciation
-             needs of a specific language. This Android platform implements an Urdu language acquisition system with authentication, cloud-synchronized learner 
-             progress, weekly quizzes and adaptive spaced-repetition workflows for managing practice over time. A corpus of more than 10,000 Urdu language samples was designed
-              and curated with phonetic annotations and native-speaker pronunciation recordings as the main dataset. The system was evaluated through structured user studies, 
-              to iteratively refine the platform through the feedback.
-            </p>
-        </div>
+        <details class="timeline-details">
+          <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span></summary>
+          <div class="project-desc">
+            <p>Language-learning software often relies on generic vocabulary and review workflows that do not capture the linguistic structure or pronunciation
+               needs of a specific language. This Android platform implements an Urdu language acquisition system with authentication, cloud-synchronized learner 
+               progress, weekly quizzes and adaptive spaced-repetition workflows for managing practice over time. A corpus of more than 10,000 Urdu language samples was designed
+                and curated with phonetic annotations and native-speaker pronunciation recordings as the main dataset. The system was evaluated through structured user studies, 
+                to iteratively refine the platform through the feedback.
+              </p>
+          </div>
+        </details>
 
       <div class="pill-row">
 
@@ -396,7 +406,7 @@
 
 <footer class="site-footer">
   <div class="footer-wrap">
-    <p>© 2026 Ayan Bin Rafaih. Last updated November 2026.</p>
+    <p>© 2026 Ayan Bin Rafaih.</p>
     <div class="link-list link-list--inline">
       <a class="link-item link-item--email" id="email-copy" href="mailto:ayanbrafaih@gmail.com" data-email="ayanbrafaih@gmail.com" aria-label="Email ayanbrafaih@gmail.com">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg>
